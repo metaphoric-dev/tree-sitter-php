@@ -270,3 +270,66 @@ $b = "$item->function";
         (member_access_expression
           (variable_name (name))
           (name))))))
+
+=============================================================
+Interpolated keyword prefix followed by a supplementary letter
+:language(php)
+:language(php_only)
+=============================================================
+
+<?php
+echo "$o->class𐐀";
+
+---
+
+(program
+  (php_tag)
+  (echo_statement
+    (encapsed_string
+      (member_access_expression
+        object: (variable_name (name))
+        name: (name)))))
+
+=======================================================
+Interpolated keyword prefix followed by a no-break space
+:language(php)
+:language(php_only)
+=======================================================
+
+<?php
+echo <<<END
+$o->function more
+END;
+
+---
+
+(program
+  (php_tag)
+  (echo_statement
+    (heredoc
+      identifier: (heredoc_start)
+      value: (heredoc_body
+        (member_access_expression
+          object: (variable_name (name))
+          name: (name)))
+      end_tag: (heredoc_end))))
+
+==================================================
+Interpolated keyword prefix followed by a plain space
+:language(php)
+:language(php_only)
+==================================================
+
+<?php
+echo "$o->yield from";
+
+---
+
+(program
+  (php_tag)
+  (echo_statement
+    (encapsed_string
+      (member_access_expression
+        object: (variable_name (name))
+        name: (name))
+      (string_content))))
